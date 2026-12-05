@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>WINTER ARC</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#080808;
+  --card:#171717;
+  --card2:#222;
+  --line:#303030;
+  --text:#f5f5f5;
+  --muted:#999;
+  --accent:#fff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible {
+  outline:2px solid #aaa;outline-offset:3px;
+}
+.app {max-width:520px;margin:auto;padding:24px 20px 110px}
+header {display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.logo {font-weight:900;letter-spacing:3px;font-size:18px}
+.subtitle {color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:5px}
+.avatar {width:42px;height:42px;border:1px solid #666;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.eyebrow {color:var(--muted);letter-spacing:2px;font-size:11px;font-weight:700}
+h1 {font-size:42px;line-height:1.02;letter-spacing:-2px;margin:12px 0}
+h2 {font-size:23px;letter-spacing:-.6px;margin:0}
+h3 {font-size:17px;margin:0 0 8px}
+p {line-height:1.5}
+.muted {color:var(--muted);font-size:13px}
+.hero {padding:30px 24px;border-radius:20px;background:linear-gradient(135deg,#333,#101010 70%);border:1px solid #444;margin-bottom:24px}
+.hero p {color:#bbb;font-size:13px}
+.btn {border:0;border-radius:11px;padding:15px 18px;font-weight:800;background:white;color:black;width:100%;margin-top:12px}
+.btn.secondary {background:#303030;color:white}
+.btn.outline {background:transparent;border:1px solid #666;color:white}
+.btn.small {width:auto;padding:10px 14px;margin:0;font-size:12px}
+.section-title {display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px;gap:10px}
+.section-title span {font-size:12px;color:#aaa}
+.card {background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;margin-bottom:12px}
+.row {display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.stat {background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 10px}
+.stat strong {display:block;font-size:26px;margin:8px 0}
+.stat span {font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.badge {display:inline-block;background:#333;color:#ddd;border-radius:6px;padding:6px 9px;font-size:10px;font-weight:700;letter-spacing:1px}
+.progress {height:6px;background:#333;border-radius:8px;overflow:hidden;margin-top:15px}
+.progress div {height:100%;background:white;transition:width .25s}
+.tabs {position:fixed;bottom:0;left:0;right:0;background:#101010;border-top:1px solid #333;display:flex;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));z-index:20}
+.tab-inner {display:flex;width:100%;max-width:520px;gap:12px}
+.nav {flex:1;background:transparent;border:0;color:#888;padding:9px;font-weight:800;font-size:12px;letter-spacing:1px;border-radius:9px}
+.nav.active {background:#fff;color:#000}
+.page {display:none}
+.page.active {display:block}
+input,select {width:100%;background:#222;color:white;border:1px solid #444;border-radius:10px;padding:14px;margin:7px 0 12px;min-width:0}
+label {font-size:12px;color:#bbb}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task {display:flex;align-items:flex-start;gap:12px;padding:15px 0;border-bottom:1px solid #333}
+.task:last-child {border:0}
+.task input[type=checkbox] {width:22px;height:22px;margin:2px 0;accent-color:white;flex-shrink:0}
+.task-content {flex:1;min-width:0;overflow-wrap:anywhere}
+.task.done .task-content {text-decoration:line-through;color:#777}
+.task-title {font-weight:700;font-size:14px}
+.task-meta {font-size:11px;color:#999;margin-top:6px}
+.delete {border:0;background:transparent;color:#aaa;font-size:21px;padding:0 5px}
+.chips {display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px}
+.chip {border:1px solid #444;border-radius:20px;background:#171717;color:#aaa;padding:9px 13px;white-space:nowrap;font-size:12px}
+.chip.active {background:#fff;color:#000;border-color:#fff}
+.exercise {border-bottom:1px solid #333;padding:16px 0}
+.exercise:last-child {border:0}
+.exercise h3 {margin-bottom:5px}
+.sets {display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.set {border:1px solid #555;background:#222;color:white;border-radius:9px;padding:11px 14px;font-weight:700}
+.set.done {background:white;color:black}
+.timer {font-size:42px;font-weight:900;letter-spacing:-2px;text-align:center;margin:15px 0}
+.empty {text-align:center;padding:30px 10px;color:#888;font-size:13px}
+.hidden {display:none!important}
+.notice {background:#262626;border-left:3px solid white;padding:13px;border-radius:5px;font-size:12px;color:#bbb;margin:14px 0}
+.workout-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.workout-actions .btn {margin-top:0}
+footer {text-align:center;color:#555;font-size:10px;letter-spacing:2px;margin-top:35px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div>
+    <div class="logo">WINTER ARC.</div>
+    <div class="subtitle">BUILD YOURSELF.</div>
+  </div>
+  <div class="avatar">TZ</div>
+</header>
+
+<main>
+<section id="gym" class="page active">
+  <div class="eyebrow">YOUR TRAINING SPACE</div>
+  <h1>NO EXCUSES.<br>JUST WORK.</h1>
+  <p class="muted">Discipline today. Progress tomorrow.</p>
+
+  <div class="hero">
+    <span class="badge">WINTER ARC MODE</span>
+    <h2 style="font-size:30px;margin-top:18px">BECOME<br>UNSTOPPABLE.</h2>
+    <p>Every rep counts. Every session matters.</p>
+    <button class="btn" id="startFree">START FREE WORKOUT →</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>Workouts</span><strong id="workoutCount">0</strong></div>
+    <div class="stat"><span>Sets done</span><strong id="setCount">0</strong></div>
+    <div class="stat"><span>Streak</span><strong id="streak">0</strong><span>Days</span></div>
+  </div>
+
+  <div class="section-title"><h2>YOUR PROGRAMME</h2></div>
+  <div class="card">
+    <div id="programmeSummary"></div>
+    <button class="btn" id="programmeAction">CHOOSE A PROGRAMME</button>
+  </div>
+
+  <div id="programmePicker" class="card hidden">
+    <h3>BUILD YOUR PLAN</h3>
+    <label for="goal">Training goal</label>
+    <select id="goal">
+      <option value="muscle">Build muscle</option>
+      <option value="strength">Build strength</option>
+      <option value="fatloss">Fat loss & conditioning</option>
+    </select>
+    <label for="duration">Programme length</label>
+    <select id="duration">
+      <option value="2">2 weeks</option>
+      <option value="6" selected>6 weeks</option>
+      <option value="26">6 months (26 weeks)</option>
+    </select>
+    <label for="days">Training frequency</label>
+    <select id="days">
+      <option value="3">3 days per week</option>
+      <option value="4" selected>4 days per week</option>
+      <option value="5">5 days per week</option>
+    </select>
+    <button class="btn" id="saveProgramme">ACTIVATE PROGRAMME</button>
+    <button class="btn secondary" id="cancelProgramme">CANCEL</button>
+  </div>
+
+  <div class="section-title"><h2>TRAINING SESSION</h2></div>
+  <div id="sessionIdle" class="card">
+    <h3>READY WHEN YOU ARE.</h3>
+    <p class="muted">Start a programme workout or train freely.</p>
+    <button class="btn" id="startPlanned">START PROGRAMME WORKOUT</button>
+    <button class="btn secondary" id="startFree2">FREE SESSION</button>
+    <button class="btn outline" id="recovery">LOG RECOVERY DAY</button>
+  </div>
+
+  <div id="sessionActive" class="card hidden">
+    <div class="row">
+      <div>
+        <span class="badge">SESSION ACTIVE</span>
+        <h2 id="sessionName" style="margin-top:12px">WORKOUT</h2>
+      </div>
+      <span id="sessionElapsed" class="muted">0 min</span>
+    </div>
+    <p class="muted">Tap each set when completed. Your rest timer starts automatically.</p>
+    <div id="exerciseList"></div>
+    <div class="section-title"><h3>REST TIMER</h3></div>
+    <div class="timer" id="timerDisplay">01:30</div>
+    <div class="workout-actions">
+      <button class="btn secondary" id="pauseTimer">PAUSE</button>
+      <button class="btn secondary" id="resetTimer">RESET</button>
+    </div>
+    <button class="btn" id="finishWorkout">FINISH WORKOUT ✓</button>
+    <button class="btn outline" id="discardWorkout">DISCARD SESSION</button>
+  </div>
+
+  <div class="section-title"><h2>RECENT ACTIVITY</h2></div>
+  <div class="card" id="workoutHistory"></div>
+</section>
+
+<section id="todo" class="page">
+  <div class="eyebrow">YOUR DAILY EXECUTION</div>
+  <h1>GET THINGS<br>DONE.</h1>
+  <p class="muted">Less talking. More doing.</p>
+
+  <div class="hero">
+    <span class="badge">DAILY DISCIPLINE</span>
+    <h2 style="margin-top:16px;font-size:28px">OWN YOUR DAY.</h2>
+    <p>One task at a time. Stay locked in.</p>
+    <div class="progress"><div id="taskProgress" style="width:0%"></div></div>
+    <p id="progressText">0% complete</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>Total</span><strong id="totalTasks">0</strong></div>
+    <div class="stat"><span>Completed</span><strong id="completedTasks">0</strong></div>
+    <div class="stat"><span>Remaining</span><strong id="remainingTasks">0</strong></div>
+  </div>
+
+  <div class="section-title"><h2>NEW TASK</h2></div>
+  <form class="card" id="taskForm">
+    <label for="taskName">What needs doing?</label>
+    <input id="taskName" maxlength="150" placeholder="Enter a task..." required>
+    <div class="form-grid">
+      <div>
+        <label for="taskCategory">Category</label>
+        <select id="taskCategory">
+          <option>Personal</option>
+          <option>Work</option>
+          <option>Gym</option>
+          <option>Finance</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="taskPriority">Priority</label>
+        <select id="taskPriority">
+          <option>Medium</option>
+          <option>High</option>
+          <option>Low</option>
+        </select>
+      </div>
+    </div>
+    <label for="taskDate">Due date (optional)</label>
+    <input id="taskDate" type="date">
+    <button class="btn" type="submit">+ ADD TASK</button>
+  </form>
+
+  <div class="section-title"><h2>YOUR TASKS</h2></div>
+  <div class="chips" id="filters">
+    <button class="chip active" data-filter="All">All</button>
+    <button class="chip" data-filter="Today">Today</button>
+    <button class="chip" data-filter="Upcoming">Upcoming</button>
+    <button class="chip" data-filter="Completed">Completed</button>
+  </div>
+  <div class="card" id="taskList"></div>
+  <button class="btn outline" id="clearCompleted">CLEAR COMPLETED TASKS</button>
+</section>
+</main>
+
+<footer>WINTER ARC © 2026 · STAY LOCKED IN</footer>
+</div>
+
+<nav class="tabs" aria-label="Main navigation">
+  <div class="tab-inner">
+    <button class="nav active" data-tab="gym">◉ GYM</button>
+    <button class="nav" data-tab="todo">✓ TO-DO</button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+
+const KEY = "winterArcV1";
+const FREE_EXERCISES = [
+  {name:"Push-ups",sets:3,reps:"10-15"},
+  {name:"Squats",sets:3,reps:"12-15"},
+  {name:"Plank",sets:3,reps:"30-45 sec"},
+  {name:"Lunges",sets:3,reps:"10 each leg"}
+];
+
+const PLANS = {
+  muscle:[
+    [
+      {name:"Bench Press",sets:3,reps:"8-12"},
+      {name:"Shoulder Press",sets:3,reps:"8-12"},
+      {name:"Incline Dumbbell Press",sets:3,reps:"10-12"},
+      {name:"Triceps Pushdown",sets:3,reps:"12-15"}
+    ],
+    [
+      {name:"Lat Pulldown",sets:3,reps:"8-12"},
+      {name:"Seated Row",sets:3,reps:"10-12"},
+      {name:"Dumbbell Curl",sets:3,reps:"10-12"},
+      {name:"Hammer Curl",sets:3,reps:"12"}
+    ],
+    [
+      {name:"Squat",sets:3,reps:"8-12"},
+      {name:"Romanian Deadlift",sets:3,reps:"10"},
+      {name:"Leg Press",sets:3,reps:"12"},
+      {name:"Calf Raise",sets:3,reps:"15"}
+    ]
+  ],
+  strength:[
+    [
+      {name:"Squat",sets:4,reps:"5"},
+      {name:"Bench Press",sets:4,reps:"5"},
+      {name:"Row",sets:3,reps:"6-8"}
+    ],
+    [
+      {name:"Deadlift",sets:3,reps:"5"},
+      {name:"Overhead Press",sets:4,reps:"5"},
+      {name:"Lat Pulldown",sets:3,reps:"8"}
+    ],
+    [
+      {name:"Front Squat",sets:3,reps:"6"},
+      {name:"Incline Press",sets:3,reps:"6"},
+      {name:"Romanian Deadlift",sets:3,reps:"8"}
+    ]
+  ],
+  fatloss:[
+    [
+      {name:"Bodyweight Squat",sets:3,reps:"15"},
+      {name:"Push-ups",sets:3,reps:"10"},
+      {name:"Mountain Climbers",sets:3,reps:"30 sec"},
+      {name:"Plank",sets:3,reps:"45 sec"}
+    ],
+    [
+      {name:"Walking Lunges",sets:3,reps:"12 each leg"},
+      {name:"Dumbbell Row",sets:3,reps:"12"},
+      {name:"Step-ups",sets:3,reps:"12"},
+      {name:"Jumping Jacks",sets:3,reps:"45 sec"}
+    ],
+    [
+      {name:"Goblet Squat",sets:3,reps:"12"},
+      {name:"Dumbbell Press",sets:3,reps:"12"},
+      {name:"High Knees",sets:3,reps:"30 sec"},
+      {name:"Bicycle Crunches",sets:3,reps:"20"}
+    ]
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const today = () => new Date().toLocaleDateString("en-CA");
+const freshState = () => ({
+  tasks:[],
+  history:[],
+  programme:null,
+  session:null,
+  recovery:[]
+});
+
+let state;
+try {
+  state = {...freshState(),...JSON.parse(localStorage.getItem(KEY) || "{}")};
+  if(!Array.isArray(state.tasks)) state.tasks=[];
+  if(!Array.isArray(state.history)) state.history=[];
+  if(!Array.isArray(state.recovery)) state.recovery=[];
+} catch {
+  state=freshState();
+}
+
+function save(){
+  try {localStorage.setItem(KEY,JSON.stringify(state));}
+  catch {console.warn("Storage unavailable");}
+}
+function make(tag,text,cls){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;
+  if(cls)e.className=cls;
+  return e;
+}
+function clear(el){el.replaceChildren();}
+function dateLabel(iso){
+  if(!iso)return "No due date";
+  const d=new Date(iso+"T12:00:00");
+  return Number.isNaN(d.getTime())?iso:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+}
+function goalLabel(goal){
+  return ({muscle:"Muscle Building",strength:"Strength",fatloss:"Fat Loss"})[goal] || "Training";
+}
+
+document.querySelectorAll(".nav").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b===btn));
+    document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));
+    window.scrollTo(0,0);
+  });
+});
+
+// TO-DO
+let filter="All";
+$("taskForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const title=$("taskName").value.trim();
+  if(!title)return;
+  state.tasks.push({
+    id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),
+    title,
+    category:$("taskCategory").value,
+    priority:$("taskPriority").value,
+    date:$("taskDate").value,
+    done:false,
+    created:Date.now()
+  });
+  save();
+  $("taskForm").reset();
+  filter="All";
+  renderTasks();
+});
+document.querySelectorAll(".chip").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    filter=btn.dataset.filter;
+    renderTasks();
+  });
+});
+$("clearCompleted").addEventListener("click",()=>{
+  if(!state.tasks.some(t=>t.done))return;
+  if(!confirm("Delete all completed tasks?"))return;
+  state.tasks=state.tasks.filter(t=>!t.done);
+  save();renderTasks();
+});
+function renderTasks(){
+  const total=state.tasks.length;
+  const done=state.tasks.filter(t=>t.done).length;
+  const percent=total?Math.round(done/total*100):0;
+  $("totalTasks").textContent=total;
+  $("completedTasks").textContent=done;
+  $("remainingTasks").textContent=total-done;
+  $("taskProgress").style.width=percent+"%";
+  $("progressText").textContent=percent+"% complete";
+  document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
+
+  const now=today();
+  const tasks=state.tasks.filter(t=>{
+    if(filter==="Today")return t.date===now&&!t.done;
+    if(filter==="Upcoming")return t.date>now&&!t.done;
+    if(filter==="Completed")return t.done;
+    return true;
+  }).sort((a,b)=>{
+    if(a.done!==b.done)return Number(a.done)-Number(b.done);
+    const rank={High:0,Medium:1,Low:2};
+    return (rank[a.priority]??1)-(rank[b.priority]??1);
+  });
+  const list=$("taskList");clear(list);
+  if(!tasks.length){list.append(make("div","No tasks here yet.","empty"));return;}
+  tasks.forEach(t=>{
+    const row=make("div",undefined,"task"+(t.done?" done":""));
+    const check=make("input");
+    check.type="checkbox";check.checked=t.done;
+    check.setAttribute("aria-label","Complete "+t.title);
+    check.addEventListener("change",()=>{
+      t.done=check.checked;save();renderTasks();
+    });
+    const content=make("div",undefined,"task-content");
+    content.append(make("div",t.title,"task-title"));
+    content.append(make("div",`${t.category} · ${t.priority} priority · ${dateLabel(t.date)}`,"task-meta"));
+    const del=make("button","×","delete");
+    del.type="button";del.setAttribute("aria-label","Delete "+t.title);
+    del.addEventListener("click",()=>{
+      if(confirm("Delete this task?")){
+        state.tasks=state.tasks.filter(x=>x.id!==t.id);
+        save();renderTasks();
+      }
+    });
+    row.append(check,content,del);
+    list.append(row);
+  });
+}
+
+// PROGRAMMES
+function programmeWorkouts(){
+  return state.history.filter(h=>h.programme&&h.programme===state.programme?.id).length;
+}
+function renderProgramme(){
+  const box=$("programmeSummary");clear(box);
+  if(!state.programme){
+    box.append(make("h3","NO ACTIVE PROGRAMME"));
+    box.append(make("p","Choose a goal and training schedule to begin.","muted"));
+    $("programmeAction").textContent="CHOOSE A PROGRAMME";
+    return;
+  }
+  const p=state.programme;
+  const completed=programmeWorkouts();
+  const target=p.duration*p.days;
+  box.append(make("span",goalLabel(p.goal).toUpperCase(),"badge"));
+  box.append(make("h3",`${p.duration} WEEK WINTER ARC`, " "));
+  box.append(make("p",`${p.days} training days per week · ${completed}/${target} sessions completed`,"muted"));
+  const bar=make("div",undefined,"progress");
+  const fill=make("div");fill.style.width=Math.min(100,completed/target*100)+"%";
+  bar.append(fill);box.append(bar);
+  $("programmeAction").textContent="CHANGE PROGRAMME";
+}
+$("programmeAction").addEventListener("click",()=>{
+  $("programmePicker").classList.toggle("hidden");
+});
+$("cancelProgramme").addEventListener("click",()=>{
+  $("programmePicker").classList.add("hidden");
+});
+$("saveProgramme").addEventListener("click",()=>{
+  if(state.session){alert("Finish or discard your current session first.");return;}
+  const goal=$("goal").value;
+  const duration=Number($("duration").value);
+  const days=Number($("days").value);
+  if(!PLANS[goal]||![2,6,26].includes(duration)||![3,4,5].includes(days))return;
+  state.programme={id:String(Date.now()),goal,duration,days,started:today()};
+  save();renderProgramme();
+  $("programmePicker").classList.add("hidden");
+});
+
+// WORKOUTS
+let restRemaining=90;
+let restRunning=false;
+let lastTick=Date.now();
+
+function startWorkout(free){
+  if(state.session){
+    alert("You already have a session in progress.");
+    return;
+  }
+  if(!free&&!state.programme){
+    $("programmePicker").classList.remove("hidden");
+    $("programmePicker").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  let exercises,name,programmeId=null;
+  if(free){
+    exercises=FREE_EXERCISES;
+    name="FREE SESSION";
+  } else {
+    const p=state.programme;
+    const completed=programmeWorkouts();
+    const rotation=PLANS[p.goal];
+    const index=completed%rotation.length;
+    exercises=rotation[index];
+    name=goalLabel(p.goal).toUpperCase()+" · DAY "+(completed+1);
+    programmeId=p.id;
+  }
+  state.session={
+    name,
+    programme:programmeId,
+    started:Date.now(),
+    exercises:exercises.map(e=>({...e,completed:Array(e.sets).fill(false)}))
+  };
+  restRemaining=90;restRunning=false;
+  save();renderSession();
+  $("sessionActive").scrollIntoView({behavior:"smooth"});
+}
+$("startFree").addEventListener("click",()=>startWorkout(true));
+$("startFree2").addEventListener("click",()=>startWorkout(true));
+$("startPlanned").addEventListener("click",()=>startWorkout(false));
+
+function renderSession(){
+  const s=state.session;
+  $("sessionIdle").classList.toggle("hidden",!!s);
+  $("sessionActive").classList.toggle("hidden",!s);
+  if(!s)return;
+  $("sessionName").textContent=s.name;
+  const list=$("exerciseList");clear(list);
+  s.exercises.forEach((e,ei)=>{
+    const box=make("div",undefined,"exercise");
+    box.append(make("h3",e.name));
+    box.append(make("div",`${e.sets} sets · ${e.reps} reps`,"muted"));
+    const sets=make("div",undefined,"sets");
+    e.completed.forEach((done,si)=>{
+      const btn=make("button",`SET ${si+1}${done?" ✓":""}`,"set"+(done?" done":""));
+      btn.type="button";
+      btn.setAttribute("aria-pressed",String(done));
+      btn.addEventListener("click",()=>{
+        e.completed[si]=!e.completed[si];
+        if(e.completed[si]){restRemaining=90;restRunning=true;}
+        save();renderSession();
+      });
+      sets.append(btn);
+    });
+    box.append(sets);list.append(box);
+  });
+}
+function updateTimer(){
+  const m=Math.floor(restRemaining/60);
+  const s=restRemaining%60;
+  $("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  $("pauseTimer").textContent=restRunning?"PAUSE":"RESUME";
+}
+$("pauseTimer").addEventListener("click",()=>{restRunning=!restRunning;lastTick=Date.now();updateTimer();});
+$("resetTimer").addEventListener("click",()=>{restRunning=false;restRemaining=90;updateTimer();});
+setInterval(()=>{
+  const now=Date.now();
+  const elapsed=Math.floor((now-lastTick)/1000);
+  if(restRunning&&elapsed>0){
+    restRemaining=Math.max(0,restRemaining-elapsed);
+    if(restRemaining===0)restRunning=false;
+  }
+  if(elapsed>0)lastTick=now;
+  if(state.session){
+    $("sessionElapsed").textContent=Math.floor((now-state.session.started)/60000)+" min";
+  }
+  updateTimer();
+},1000);
+
+$("finishWorkout").addEventListener("click",()=>{
+  const s=state.session;if(!s)return;
+  const sets=s.exercises.reduce((n,e)=>n+e.completed.filter(Boolean).length,0);
+  if(sets===0&&!confirm("No sets completed. Save this workout anyway?"))return;
+  state.history.unshift({
+    id:String(Date.now()),
+    name:s.name,
+    date:today(),
+    sets,
+    minutes:Math.max(1,Math.round((Date.now()-s.started)/60000)),
+    programme:s.programme
+  });
+  state.session=null;restRunning=false;restRemaining=90;
+  save();renderAll();
+  alert("Workout saved. Another session in the books!");
+});
+$("discardWorkout").addEventListener("click",()=>{
+  if(!confirm("Discard this workout without saving?"))return;
+  state.session=null;restRunning=false;save();renderSession();
+});
+$("recovery").addEventListener("click",()=>{
+  const d=today();
+  if(state.recovery.includes(d)){alert("Recovery already logged today.");return;}
+  state.recovery.push(d);save();
+  alert("Recovery day logged. Rest is part of progress.");
+});
+function calculateStreak(){
+  const days=new Set(state.history.map(h=>h.date));
+  const d=new Date();d.setHours(12,0,0,0);
+  const fmt=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+  if(!days.has(fmt(d)))d.setDate(d.getDate()-1);
+  let count=0;
+  while(days.has(fmt(d))){
+    count++;d.setDate(d.getDate()-1);
+  }
+  return count;
+}
+function renderHistory(){
+  $("workoutCount").textContent=state.history.length;
+  $("setCount").textContent=state.history.reduce((n,h)=>n+h.sets,0);
+  $("streak").textContent=calculateStreak();
+  const box=$("workoutHistory");clear(box);
+  if(!state.history.length){
+    box.append(make("div","No workouts yet. Your first session starts today.","empty"));
+    return;
+  }
+  state.history.slice(0,6).forEach(h=>{
+    const row=make("div",undefined,"task");
+    const content=make("div",undefined,"task-content");
+    content.append(make("div",h.name,"task-title"));
+    content.append(make("div",`${dateLabel(h.date)} · ${h.sets} sets · ${h.minutes} min`,"task-meta"));
+    row.append(content);box.append(row);
+  });
+}
+function renderAll(){
+  renderTasks();renderProgramme();renderSession();renderHistory();updateTimer();
+}
+renderAll();
+</script>
+</body>
+</html>
